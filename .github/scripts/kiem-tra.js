@@ -9,6 +9,7 @@ for (const p of P || []) {
   id.add(p.id);
   if (!p.name || !Array.isArray(p.images) || !Array.isArray(p.features)) loi.push(`${p.id}: thiếu name, images hoặc features`);
   if (!['navy', 'green', 'peach'].includes(p.color)) loi.push(`${p.id}: color phải là navy, green hoặc peach`);
+  if (p.download && !p.download.startsWith(`https://github.com/vanchinhdo95-DC/${p.repo}/releases/download/v${p.version}/CaiDat-`)) loi.push(`${p.id}: download không khớp repo và version`);
   if (p.logo) can.push(p.logo);
   for (const [f] of p.images || []) can.push(f);
   if (p.video) can.push(p.video, p.video.replace(/mp4$/, 'jpg'));

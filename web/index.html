@@ -85,7 +85,7 @@ footer p{margin-left:auto}
 .small{font-size:14px}
 .feat{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .feat li{background:var(--card);border-radius:var(--r);padding:26px;display:grid;gap:8px;align-content:start}
-.feat p{color:var(--dim)}
+.feat p{color:var(--dim)}@media(min-width:1024px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}.feat li:last-child:nth-child(3n+1){grid-column:1/-1}}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 40px;margin:clamp(32px,4vw,56px) 0 0}
 dt{color:var(--dim)}dd{margin:0;font-weight:800;font-size:21px;line-height:1.35}
 .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
@@ -132,16 +132,16 @@ const v=p?p.id:'home';
 if(v!==view){$('main').innerHTML=p?page(p):home();view=v;if(!first)$('main').focus({preventScroll:true})}
 const t=!p&&h&&$(h);if(t)t.scrollIntoView({behavior:first?'instant':'auto'});else scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',show);show();
-// Tự lấy bộ cài mới nhất trên GitHub: chỉ cần tải file .exe mới lên bản phát hành, tên có tên phần mềm và số phiên bản.
-const REPO='vanchinhdo95-DC/autosoftwareai-tai-ve',norm=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+// Tự lấy bản mới nhất từ kho cập nhật của từng phần mềm (repo trong products.js), chỉ nhận file CaiDat-*.exe mới hơn.
+const GH='vanchinhdo95-DC';
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b||0).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-const sync=list=>{for(const a of list){const m=/(\d+(?:\.\d+)+)\.exe$/i.exec(a.name),p=m&&P.find(q=>norm(a.name).includes(norm(q.name)));
-if(!p||!a.browser_download_url.startsWith(`https://github.com/${REPO}/releases/download/`)||p.download&&!newer(m[1],p.version))continue;
-p.version=m[1];p.download=a.browser_download_url;p.size=Math.round(a.size/1e6)+' MB';
+const sync=(p,d)=>{const v=(/^v?(\d+(?:\.\d+)*)$/.exec(d.tag_name)||[])[1],a=(d.assets||[]).find(a=>a.state==='uploaded'&&/^CaiDat-.+\.exe$/i.test(a.name)&&a.name.endsWith(`-${v}.exe`));
+if(!v||!a||!a.browser_download_url.startsWith(`https://github.com/${GH}/${p.repo}/releases/download/`)||p.download&&!newer(v,p.version))return;
+p.version=v;p.download=a.browser_download_url;p.size=Math.round(a.size/1e6)+' MB';
 document.querySelectorAll(`[data-get="${p.id}"]`).forEach(e=>e.href=p.download);
 document.querySelectorAll(`[data-size="${p.id}"]`).forEach(e=>e.textContent=', '+p.size);
-document.querySelectorAll(`[data-ver="${p.id}"]`).forEach(e=>e.textContent=p.version)}};
-fetch(`https://api.github.com/repos/${REPO}/releases?per_page=30`).then(r=>r.ok?r.json():[]).then(d=>sync(d.flatMap(x=>x.assets).filter(a=>a.state==='uploaded'))).catch(()=>{});
+document.querySelectorAll(`[data-ver="${p.id}"]`).forEach(e=>e.textContent=p.version)};
+P.filter(p=>p.repo).forEach(p=>fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases/latest`).then(r=>r.ok?r.json():{}).then(d=>sync(p,d)).catch(()=>{}));
 // bấm lại đúng mục đang mở thì vẫn cuộn tới
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)show()});
 }

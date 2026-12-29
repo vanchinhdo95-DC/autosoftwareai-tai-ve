@@ -6,7 +6,7 @@
 //   images   [đường dẫn, chú thích]; ảnh đầu là ảnh chính
 //   video    đường dẫn file .mp4; ảnh bìa là file .jpg cùng tên, cùng chỗ
 //   download đường dẫn bộ cài; size là dung lượng
-//   version, size, download tự đổi khi có file .exe mới hơn trên GitHub Releases
+//   repo     kho cập nhật của phần mềm trên GitHub; version, size, download tự đổi theo bản phát hành mới nhất ở đó
 window.PRODUCTS = [
   {
     id: "robotcad-ai",
@@ -25,13 +25,15 @@ window.PRODUCTS = [
       ["Thống kê thép tự động", "Lập bảng thống kê, tính cắt thép và xuất ra Excel."],
       ["PDF và ảnh thành CAD", "Chuyển ngay trên máy, không cần mạng."],
       ["Mở và lưu DWG, DXF", "Nạp được AutoLISP, in hàng loạt nhiều khung và nhiều bản vẽ."],
+      ["In ra giấy hoặc PDF", "Nhấn Ctrl+P để xem trước trang in, chọn khổ giấy, tỉ lệ, bảng nét và in theo cửa sổ, khung tên hay cả bản vẽ."],
       ["Ra lệnh bằng tiếng Việt", "Gõ yêu cầu để Claude vẽ giúp. Cần tài khoản Claude trả phí; các chức năng khác không cần."]
     ],
-    version: "6.2",
+    repo: "robotcad-capnhat",
+    version: "6.3",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/autosoftwareai-tai-ve/releases/download/bo-cai/Cai.dat.RobotCAD.AI.6.2.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.3/CaiDat-RobotCAD-6.3.exe",
     size: "158 MB"
   },
   {
@@ -54,11 +56,12 @@ window.PRODUCTS = [
       ["Ô lệnh tiếng Việt", "Gõ “việc 4 xong 50%” là cập nhật. Chạy trên máy, không gửi dữ liệu ra ngoài."],
       ["Báo cáo và in ấn", "Báo cáo tuần, biểu đồ nhân lực, đường cong S, in PDF có phần ký tên."]
     ],
+    repo: "projectautoai-capnhat",
     version: "1.1",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/project-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/autosoftwareai-tai-ve/releases/download/bo-cai/Cai.dat.Project.auto.AI.1.1.exe",
+    download: "https://github.com/vanchinhdo95-DC/projectautoai-capnhat/releases/download/v1.1/CaiDat-ProjectAutoAI-1.1.exe",
     size: "35 MB"
   },
   {
@@ -80,11 +83,12 @@ window.PRODUCTS = [
       ["Ghi chú và biểu mẫu", "Tô sáng, ghi chú và điền biểu mẫu PDF."],
       ["Nhờ Claude đọc và sửa", "Gõ yêu cầu bằng tiếng Việt. Cần ứng dụng Claude hoặc API key."]
     ],
+    repo: "pdfautoai-capnhat",
     version: "2.4.1",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/pdf-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/autosoftwareai-tai-ve/releases/download/bo-cai/PDF.Auto.AI.Setup.2.4.1.exe",
+    download: "https://github.com/vanchinhdo95-DC/pdfautoai-capnhat/releases/download/v2.4.1/CaiDat-PDFAutoAI-2.4.1.exe",
     size: "147 MB"
   }
 ];
