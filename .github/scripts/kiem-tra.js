@@ -1,0 +1,23 @@
+// Dừng việc đăng nếu products.js sai hoặc thiếu ảnh, video.
+const fs = require('fs'), path = require('path'), web = path.join(__dirname, '../../web');
+global.window = {};
+require(path.join(web, 'products.js'));
+const loi = [], P = window.PRODUCTS, can = ['index.html'], id = new Set();
+if (!Array.isArray(P) || !P.length) loi.push('products.js không có phần mềm nào');
+for (const p of P || []) {
+  if (!/^[a-z0-9-]+$/.test(p.id) || id.has(p.id)) loi.push(`id sai hoặc trùng: ${p.id}`);
+  id.add(p.id);
+  if (!p.name || !Array.isArray(p.images) || !Array.isArray(p.features)) loi.push(`${p.id}: thiếu name, images hoặc features`);
+  if (!['navy', 'green', 'peach'].includes(p.color)) loi.push(`${p.id}: color phải là navy, green hoặc peach`);
+  if (p.logo) can.push(p.logo);
+  for (const [f] of p.images || []) can.push(f);
+  if (p.video) can.push(p.video, p.video.replace(/mp4$/, 'jpg'));
+}
+for (const f of can) if (!fs.existsSync(path.join(web, f))) loi.push(`thiếu file ${f}`);
+for (const f of fs.readdirSync(web, { recursive: true })) {
+  const s = fs.statSync(path.join(web, f));
+  if (s.isFile() && s.size > 25 * 1024 * 1024) loi.push(`${f} lớn hơn 25 MB, Cloudflare không nhận`);
+  if (/\.(html|js)$/.test(f) && /dùng thử/i.test(fs.readFileSync(path.join(web, f), 'utf8'))) loi.push(`${f} còn chữ "dùng thử"`);
+}
+if (loi.length) { console.error(loi.join('\n')); process.exit(1); }
+console.log(`Ổn: ${P.length} phần mềm, ${can.length} file cần có đều đủ.`);
