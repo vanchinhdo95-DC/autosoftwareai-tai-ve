@@ -3,7 +3,7 @@
 Web: https://autosoftwareai.pages.dev. Đẩy lên `main` là web tự đăng (Actions "Đăng web", khoảng một phút). Trả lời và viết nội dung bằng tiếng Việt.
 
 ## Khi có bản mới của một phần mềm
-1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. **Chỉ đưa bản mới lên web sau khi Chính thử ổn và bấm "Gửi bản cập nhật"** trong phần mềm quản lý bản quyền. Nút đó ghi `capnhat.json` trong kho; web đọc `ver`, `bo.url`, `bo.size` ở file đó rồi tự đổi số phiên bản, dung lượng và nút Tải. Có thẻ hay bản phát hành mới mà `capnhat.json` chưa đổi thì chưa được đưa lên. Chỉ đọc các kho đó, không sửa.
+1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. **Chỉ đưa bản mới lên web sau khi Chính thử ổn và bấm "Gửi bản cập nhật"** trong phần mềm quản lý bản quyền. Nút đó ghi `capnhat.json` trong kho; web đọc `ver`, `bo.url`, `bo.size` ở file đó rồi tự đổi số phiên bản, dung lượng và nút Tải. Có thẻ hay bản phát hành mới mà `capnhat.json` chưa đổi thì chưa được đưa lên. Trang phần mềm tự hiện mục "Có gì mới" từ mô tả bản phát hành `v<ver>` (mỗi dòng một ý, tiếng Việt, viết cho khách đọc); mô tả trống thì ẩn mục này. Chỉ đọc các kho đó, không sửa.
 2. Nội dung: sửa khối của phần mềm trong `web/products.js` (`short`, `features`, `images`, `repo`, `version`, `size`, `download`), thay ảnh trong `web/anh/`, video và ảnh bìa trong `web/video/` nếu có.
 
 ## Khi có phần mềm mới
