@@ -29,11 +29,11 @@ window.PRODUCTS = [
       ["Ra lệnh bằng tiếng Việt", "Gõ yêu cầu để Claude vẽ giúp. Cần tài khoản Claude trả phí; các chức năng khác không cần."]
     ],
     repo: "robotcad-capnhat",
-    version: "6.4",
+    version: "6.5",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.4/CaiDat-RobotCAD-6.4.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.5/CaiDat-RobotCAD-6.5.exe",
     size: "158 MB"
   },
   {
