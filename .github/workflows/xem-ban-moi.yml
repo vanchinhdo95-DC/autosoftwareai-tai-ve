@@ -5,11 +5,11 @@ jobs:
   xem:
     runs-on: ubuntu-latest
     steps:
-      - name: In bản phát hành mới nhất của từng phần mềm
+      - name: In năm bản phát hành gần nhất của từng phần mềm
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           for r in robotcad-capnhat projectautoai-capnhat pdfautoai-capnhat; do
             echo "=== $r"
-            gh api "repos/vanchinhdo95-DC/$r/releases/latest" --jq '{tag_name, published_at, body, assets: [.assets[] | {name, size, digest, browser_download_url}]}' || echo "chưa có bản phát hành"
+            gh api "repos/vanchinhdo95-DC/$r/releases?per_page=5" --jq '.[] | {tag_name, published_at, body, assets: [.assets[] | {name, size, digest, browser_download_url}]}' || echo "chưa có bản phát hành"
           done
