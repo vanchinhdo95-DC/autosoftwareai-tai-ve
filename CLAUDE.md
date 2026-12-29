@@ -14,6 +14,7 @@ Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ,
 - Không nhắc tính năng lấy hoặc ghép con dấu của PDF Auto AI.
 - Kho này công khai: không đưa mã nguồn phần mềm, khoá, mật khẩu, danh sách khách hay phần quản lý bản quyền vào đây.
 - Tính năng nổi bật: đúng 6 mục lớn mỗi phần mềm, tên ngắn kiểu "Shop thép tự động", mỗi mục một câu ngắn. Đầy đủ mà gói gọn, không liệt kê dài. Cái hút khách nhất đặt trước (5 mục đầu hiện ở trang chủ).
+- Không ghi "không gửi dữ liệu ra ngoài": từ RobotCAD 6.6, Project 1.2, PDF 2.4.2 phần mềm có gửi thông tin cấp phép. Mỗi phần mềm nói rõ ở trường `data`.
 - Chỉ ghi tính năng phần mềm thật sự có. Mỗi file tối đa 25 MB.
 
 ## Xem có bản mới

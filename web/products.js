@@ -6,6 +6,7 @@
 //   images   [đường dẫn, chú thích]; ảnh đầu là ảnh chính
 //   video    đường dẫn file .mp4; ảnh bìa là file .jpg cùng tên, cùng chỗ
 //   download đường dẫn bộ cài; size là dung lượng
+//   data     phần mềm gửi gì ra ngoài; phải đúng thật, đổi khi phần mềm đổi
 //   repo     kho cập nhật của phần mềm trên GitHub; version, size, download tự đổi theo capnhat.json ở đó, sau khi Chính bấm "Gửi bản cập nhật"
 window.PRODUCTS = [
   {
@@ -32,12 +33,13 @@ window.PRODUCTS = [
       ["Thay AutoCAD hằng ngày", "Mở, sửa, in DWG; chuyển PDF và ảnh thành CAD."]
     ],
     note: "Phần mềm không tính chịu lực. Biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
+    data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. Bản vẽ của bạn không nằm trong đó. Khi bạn ra lệnh qua Claude, nội dung cần cho yêu cầu đó được gửi tới Claude.",
     repo: "robotcad-capnhat",
-    version: "6.5",
+    version: "6.6",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.5/CaiDat-RobotCAD-6.5.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.6/CaiDat-RobotCAD-6.6.exe",
     size: "158 MB"
   },
   {
@@ -60,12 +62,13 @@ window.PRODUCTS = [
       ["Mở và lưu file .mpp", "Dùng chung file với Microsoft Project, xuất Excel."],
       ["Báo cáo tự động", "Báo cáo tuần, nhân lực, đường cong S, in PDF."]
     ],
+    data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. File tiến độ của bạn không bị gửi đi.",
     repo: "projectautoai-capnhat",
-    version: "1.1",
+    version: "1.2",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/project-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/projectautoai-capnhat/releases/download/v1.1/CaiDat-ProjectAutoAI-1.1.exe",
+    download: "https://github.com/vanchinhdo95-DC/projectautoai-capnhat/releases/download/v1.2/CaiDat-ProjectAutoAI-1.2.exe",
     size: "35 MB"
   },
   {
@@ -87,12 +90,13 @@ window.PRODUCTS = [
       ["Sắp xếp hồ sơ", "Ghép, tách, xoay, nén, đặt mật khẩu."],
       ["Ghi chú và biểu mẫu", "Tô sáng, ghi chú, điền biểu mẫu."]
     ],
+    data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. File của bạn không nằm trong đó. Khi bạn ra lệnh qua Claude, nội dung cần cho yêu cầu đó được gửi tới Claude.",
     repo: "pdfautoai-capnhat",
-    version: "2.4.1",
+    version: "2.4.2",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/pdf-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/pdfautoai-capnhat/releases/download/v2.4.1/CaiDat-PDFAutoAI-2.4.1.exe",
+    download: "https://github.com/vanchinhdo95-DC/pdfautoai-capnhat/releases/download/v2.4.2/CaiDat-PDFAutoAI-2.4.2.exe",
     size: "147 MB"
   }
 ];
