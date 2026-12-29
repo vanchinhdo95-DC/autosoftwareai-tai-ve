@@ -3,7 +3,7 @@
 Web: https://autosoftwareai.pages.dev. Đẩy lên `main` là web tự đăng (Actions "Đăng web", khoảng một phút). Trả lời và viết nội dung bằng tiếng Việt.
 
 ## Khi có bản mới của một phần mềm
-1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. Web tự đổi số phiên bản, dung lượng và nút Tải theo bản mới nhất. Chỉ đọc các kho đó, không sửa.
+1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. **Chỉ đưa bản mới lên web sau khi Chính thử ổn và bấm "Gửi bản cập nhật"** trong phần mềm quản lý bản quyền. Nút đó ghi `capnhat.json` trong kho; web đọc `ver`, `bo.url`, `bo.size` ở file đó rồi tự đổi số phiên bản, dung lượng và nút Tải. Có thẻ hay bản phát hành mới mà `capnhat.json` chưa đổi thì chưa được đưa lên. Chỉ đọc các kho đó, không sửa.
 2. Nội dung: sửa khối của phần mềm trong `web/products.js` (`short`, `features`, `images`, `repo`, `version`, `size`, `download`), thay ảnh trong `web/anh/`, video và ảnh bìa trong `web/video/` nếu có.
 
 ## Khi có phần mềm mới
@@ -16,6 +16,6 @@ Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ,
 - Chỉ ghi tính năng phần mềm thật sự có. Mỗi file tối đa 25 MB.
 
 ## Xem có bản mới
-`git ls-remote --tags https://github.com/vanchinhdo95-DC/<kho>` cho biết phiên bản. Mô tả bản phát hành: chạy Actions "Xem bản mới" (`xem-ban-moi.yml`, workflow_dispatch) rồi đọc nhật ký. So với `version` trong `web/products.js`.
+Lấy từng kho cập nhật bằng `git clone --depth 1`, đọc `ver` và `note` trong trường `d` của `capnhat.json`. Kho chưa có file này là chưa gửi bản cập nhật nào. Mô tả bản phát hành: chạy Actions "Xem bản mới" (`xem-ban-moi.yml`, workflow_dispatch) rồi đọc nhật ký. So với `version` trong `web/products.js`.
 
 Kiểm tra trước khi đẩy: `node .github/scripts/kiem-tra.js`.

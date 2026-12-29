@@ -6,7 +6,7 @@
 //   images   [đường dẫn, chú thích]; ảnh đầu là ảnh chính
 //   video    đường dẫn file .mp4; ảnh bìa là file .jpg cùng tên, cùng chỗ
 //   download đường dẫn bộ cài; size là dung lượng
-//   repo     kho cập nhật của phần mềm trên GitHub; version, size, download tự đổi theo bản phát hành mới nhất ở đó
+//   repo     kho cập nhật của phần mềm trên GitHub; version, size, download tự đổi theo capnhat.json ở đó, sau khi Chính bấm "Gửi bản cập nhật"
 window.PRODUCTS = [
   {
     id: "robotcad-ai",

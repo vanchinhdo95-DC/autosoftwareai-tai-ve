@@ -132,16 +132,16 @@ const v=p?p.id:'home';
 if(v!==view){$('main').innerHTML=p?page(p):home();view=v;if(!first)$('main').focus({preventScroll:true})}
 const t=!p&&h&&$(h);if(t)t.scrollIntoView({behavior:first?'instant':'auto'});else scrollTo({top:0,behavior:'instant'})};
 addEventListener('hashchange',show);show();
-// Tự lấy bản mới nhất từ kho cập nhật của từng phần mềm (repo trong products.js), chỉ nhận file CaiDat-*.exe mới hơn.
+// Chỉ đổi sang bản mới sau khi Chính bấm "Gửi bản cập nhật": nút đó ghi capnhat.json trong kho cập nhật (repo trong products.js).
 const GH='vanchinhdo95-DC';
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b||0).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-const sync=(p,d)=>{const v=(/^v?(\d+(?:\.\d+)*)$/.exec(d.tag_name)||[])[1],a=(d.assets||[]).find(a=>a.state==='uploaded'&&/^CaiDat-.+\.exe$/i.test(a.name)&&a.name.endsWith(`-${v}.exe`));
-if(!v||!a||!a.browser_download_url.startsWith(`https://github.com/${GH}/${p.repo}/releases/download/`)||p.download&&!newer(v,p.version))return;
-p.version=v;p.download=a.browser_download_url;p.size=Math.round(a.size/1e6)+' MB';
+const sync=(p,f)=>{const d=JSON.parse(f.d),v=d.ver,b=d.bo;
+if(!/^\d+(\.\d+)*$/.test(v)||!b||!b.url.startsWith(`https://github.com/${GH}/${p.repo}/releases/download/v${v}/CaiDat-`)||!b.url.endsWith(`-${v}.exe`)||p.download&&!newer(v,p.version))return;
+p.version=v;p.download=b.url;p.size=Math.round(b.size/1e6)+' MB';
 document.querySelectorAll(`[data-get="${p.id}"]`).forEach(e=>e.href=p.download);
 document.querySelectorAll(`[data-size="${p.id}"]`).forEach(e=>e.textContent=', '+p.size);
 document.querySelectorAll(`[data-ver="${p.id}"]`).forEach(e=>e.textContent=p.version)};
-P.filter(p=>p.repo).forEach(p=>fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases/latest`).then(r=>r.ok?r.json():{}).then(d=>sync(p,d)).catch(()=>{}));
+P.filter(p=>p.repo).forEach(p=>fetch(`https://raw.githubusercontent.com/${GH}/${p.repo}/HEAD/capnhat.json`).then(r=>r.ok&&r.json()).then(f=>f&&sync(p,f)).catch(()=>{}));
 // bấm lại đúng mục đang mở thì vẫn cuộn tới
 document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&a.getAttribute('href')===location.hash)show()});
 }
