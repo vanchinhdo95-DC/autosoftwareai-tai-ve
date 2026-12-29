@@ -88,7 +88,7 @@ footer p{margin-left:auto}
 .feat p{color:var(--dim)}.news{padding-top:clamp(48px,7vw,104px)}.news+.sec{padding-top:48px}.news ul{margin:0;padding-left:20px;display:grid;gap:10px}.news h2{margin-bottom:24px}.vers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:32px}.vers>div{border-top:3px solid #12a150;padding-top:16px}.vers h3{margin-bottom:12px}@media(min-width:1024px){.feat{grid-template-columns:repeat(3,minmax(0,1fr))}.feat li:last-child:nth-child(3n+1){grid-column:1/-1}}
 dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:20px 40px;margin:clamp(32px,4vw,56px) 0 0}
 dt{color:var(--dim)}dd{margin:0;font-weight:800;font-size:21px;line-height:1.35}
-.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:24px}
+.gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:24px}
 figure{margin:0;display:grid;gap:12px;align-content:start}figure img{width:100%;aspect-ratio:16/10;object-fit:cover;object-position:left top;display:block;border:1px solid var(--line);border-radius:14px}figcaption{font-weight:600}
 .next{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:20px}
 .next a{border-radius:var(--r);padding:28px;text-decoration:none;display:grid;gap:6px;align-content:start;transition:transform .15s}
@@ -123,7 +123,7 @@ const home=()=>`<section class="hero"><div class="in"><div class="say"><h1>Phầ
 const page=p=>`<section class="${p.color}"><div class="in stage"><div class="top"><div>${logo(p)}<h1>${esc(p.name)}</h1><p class="lead">${say(p)}</p></div><div>${get(p)}${p.download?`<p class="small">Phiên bản <span data-ver="${p.id}">${esc(p.version||WAIT)}</span>. Bộ cài cho Windows<span data-size="${p.id}">${p.size?', '+esc(p.size):''}</span>. Bộ cài chưa có chữ ký số nên Windows có thể hiện cảnh báo khi mở.</p>`:''}</div></div><div class="vid">${p.video?`<video controls playsinline preload="metadata" poster="${esc(p.video.replace(/mp4$/,'jpg'))}" src="${esc(p.video)}" aria-label="Video giới thiệu ${esc(p.name)}"></video>`:pic(p)}</div></div></section>
 <section class="in news" data-news="${p.id}" hidden></section>
 <section class="in sec"><div class="head"><h2>Tính năng nổi bật</h2></div>${p.features.length?`<ul class="feat">${p.features.map(([a,b])=>`<li><h3>${esc(a)}</h3><p>${esc(b)}</p></li>`).join('')}</ul>${p.note?`<p class="dim small" style="margin-top:20px">${esc(p.note)}</p>`:''}`:`<p class="dim">Danh sách tính năng đang cập nhật.</p>`}<dl>${[['Phiên bản',p.version],['Chạy trên',p.system],['Bản quyền',p.license]].map(([a,b],i)=>`<div><dt>${a}</dt><dd${i?'':` data-ver="${p.id}"`}>${esc(b||WAIT)}</dd></div>`).join('')}</dl></section>
-${p.images.length>1?`<section class="in" style="padding-bottom:clamp(48px,7vw,104px)"><div class="head"><h2>Hình ảnh phần mềm</h2></div><div class="gal">${p.images.slice(1).map(([s,c])=>`<figure><img loading="lazy" src="${esc(s)}" alt="${esc(p.name+': '+c)}"><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>`:''}
+${p.images.length>1?`<section class="in" style="padding-bottom:clamp(48px,7vw,104px)"><div class="head"><h2>Hình ảnh phần mềm</h2></div><div class="gal">${p.images.slice(1).map(([s,c])=>`<figure><a href="${esc(s)}" target="_blank" title="Bấm để xem ảnh lớn"><img loading="lazy" src="${esc(s)}" alt="${esc(p.name+': '+c)}"></a><figcaption>${esc(c)}</figcaption></figure>`).join('')}</div></section>`:''}
 <section class="in" style="padding-bottom:clamp(48px,7vw,104px)"><div class="head"><h2>Phần mềm khác</h2></div><nav class="next" aria-label="Phần mềm khác">${P.filter(q=>q!==p).map(q=>`<a class="${q.color}" href="#${q.id}"><h3>${esc(q.name)}</h3><span>${say(q)}</span></a>`).join('')}</nav></section>`;
 $('foot').innerHTML=P.map(p=>`<a href="#${p.id}">${esc(p.name)}</a>`).join('');
 let view;
@@ -131,7 +131,7 @@ let view;
 const GH='vanchinhdo95-DC',notes={};
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b||0).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
 const BO=/dùng\s+thử|90\s+ngày|miễn\s+phí|con\s+dấu|bản\s+quyền|đổi\s+tên|^(sửa|khắc\s+phục|vá)\s+(lỗi|các\s+lỗi)|(^|\s)lỗi\s/i;
-const lines=t=>String(t||'').normalize('NFC').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•]|#+|\d+[.)])\s+/,'').replace(/\*\*|`/g,'').trim()).filter(x=>x&&!BO.test(x)).slice(0,4);
+const lines=t=>String(t||'').normalize('NFC').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•]|#+|\d+[.)])\s+/,'').replace(/\*\*|`/g,'').trim()).filter(x=>x&&!BO.test(x)).slice(0,2);
 const news=p=>{if(!p.repo||!p.version)return;const v=p.version,k=p.repo+v;
 (notes[k]=notes[k]||fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases?per_page=15`).then(r=>r.ok?r.json():[]).then(L=>L.map(d=>[String(d.tag_name).replace(/^v/,''),lines(d.body)]).filter(([w,a])=>/^\d+(\.\d+)*$/.test(w)&&!newer(w,v)&&a.length).sort((x,y)=>newer(x[0],y[0])?-1:1).slice(0,3)).catch(()=>[])).then(L=>{
 const e=document.querySelector(`[data-news="${p.id}"]`);if(!e||p.version!==v)return;e.hidden=!L.length;

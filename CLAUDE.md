@@ -3,7 +3,7 @@
 Web: https://autosoftwareai.pages.dev. Đẩy lên `main` là web tự đăng (Actions "Đăng web", khoảng một phút). Trả lời và viết nội dung bằng tiếng Việt.
 
 ## Khi có bản mới của một phần mềm
-1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. **Chỉ đưa bản mới lên web sau khi Chính thử ổn và bấm "Gửi bản cập nhật"** trong phần mềm quản lý bản quyền. Nút đó ghi `capnhat.json` trong kho; web đọc `ver`, `bo.url`, `bo.size` ở file đó rồi tự đổi số phiên bản, dung lượng và nút Tải. Có thẻ hay bản phát hành mới mà `capnhat.json` chưa đổi thì chưa được đưa lên. Trang phần mềm tự hiện mục "Điểm mới nổi bật" từ mô tả của tối đa 3 bản phát hành gần nhất tính đến `ver` (mỗi dòng một ý, tối đa 4 dòng mỗi bản). Chính muốn mục này chỉ nêu điểm nổi bật, nên web tự bỏ dòng sửa lỗi, đổi tên, bản quyền. Chỉ đọc các kho đó, không sửa.
+1. Bộ cài nằm ở kho cập nhật của phần mềm (`robotcad-capnhat`, `projectautoai-capnhat`, `pdfautoai-capnhat`), thẻ `v<phiên bản>`, file `CaiDat-<Tên>-<phiên bản>.exe`. **Chỉ đưa bản mới lên web sau khi Chính thử ổn và bấm "Gửi bản cập nhật"** trong phần mềm quản lý bản quyền. Nút đó ghi `capnhat.json` trong kho; web đọc `ver`, `bo.url`, `bo.size` ở file đó rồi tự đổi số phiên bản, dung lượng và nút Tải. Có thẻ hay bản phát hành mới mà `capnhat.json` chưa đổi thì chưa được đưa lên. Trang phần mềm tự hiện mục "Điểm mới nổi bật" từ mô tả của tối đa 3 bản phát hành gần nhất tính đến `ver` (mỗi dòng một ý, web chỉ hiện 2 dòng đầu mỗi bản). Chính muốn mục này chỉ nêu điểm nổi bật, nên web tự bỏ dòng sửa lỗi, đổi tên, bản quyền. Chỉ đọc các kho đó, không sửa.
 2. Nội dung: sửa khối của phần mềm trong `web/products.js` (`short`, `features`, `images`, `repo`, `version`, `size`, `download`), thay ảnh trong `web/anh/`, video và ảnh bìa trong `web/video/` nếu có.
 
 ## Khi có phần mềm mới
@@ -13,7 +13,7 @@ Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ,
 - Không ghi "dùng thử" hay "90 ngày" ở nơi khách thấy. Ghi "Cấp phép theo máy". Không gọi phần mềm là miễn phí.
 - Không nhắc tính năng lấy hoặc ghép con dấu của PDF Auto AI.
 - Kho này công khai: không đưa mã nguồn phần mềm, khoá, mật khẩu, danh sách khách hay phần quản lý bản quyền vào đây.
-- Càng nhiều tính năng nổi bật càng tốt, cái hút khách nhất đặt trước (5 tính năng đầu hiện ở trang chủ).
+- Tính năng nổi bật: đúng 6 mục lớn mỗi phần mềm, tên ngắn kiểu "Shop thép tự động", mỗi mục một câu ngắn. Đầy đủ mà gói gọn, không liệt kê dài. Cái hút khách nhất đặt trước (5 mục đầu hiện ở trang chủ).
 - Chỉ ghi tính năng phần mềm thật sự có. Mỗi file tối đa 25 MB.
 
 ## Xem có bản mới
