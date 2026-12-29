@@ -6,6 +6,7 @@
 //   images   [đường dẫn, chú thích]; ảnh đầu là ảnh chính
 //   video    đường dẫn file .mp4; ảnh bìa là file .jpg cùng tên, cùng chỗ
 //   download đường dẫn bộ cài; size là dung lượng
+//   version, size, download tự đổi khi có file .exe mới hơn trên GitHub Releases
 window.PRODUCTS = [
   {
     id: "robotcad-ai",
