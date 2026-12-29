@@ -20,3 +20,6 @@ Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ,
 Lấy từng kho cập nhật bằng `git clone --depth 1`, đọc `ver` và `note` trong trường `d` của `capnhat.json`. Kho chưa có file này là chưa gửi bản cập nhật nào. Mô tả bản phát hành: chạy Actions "Xem bản mới" (`xem-ban-moi.yml`, workflow_dispatch) rồi đọc nhật ký. So với `version` trong `web/products.js`.
 
 Kiểm tra trước khi đẩy: `node .github/scripts/kiem-tra.js`.
+
+## Lượt tải
+`web/luot-tai.html` (không có liên kết từ trang chủ, không cho Google ghi nhận) cộng `download_count` của các file `CaiDat-*.exe` trong ba kho cập nhật, tự có phần mềm mới theo `products.js`. Xem bằng Actions: chạy "Xem bản mới". Xoá một bản phát hành là mất số lượt tải của bản đó.

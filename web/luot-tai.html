@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<title>Lượt tải</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" type="image/svg+xml" href="anh/logo-auto-software-ai.svg">
+<style>
+:root{color-scheme:light dark;--dim:light-dark(#4d5666,#aab4c4);--line:light-dark(#d9dee7,#2c3648);--card:light-dark(#f3f5f9,#182030)}
+*{box-sizing:border-box}
+body{margin:0 auto;max-width:960px;padding:32px 16px;background:light-dark(#fff,#0e131c);color:light-dark(#10151f,#f2f5fa);font:16px/1.6 system-ui,sans-serif}
+h1{margin:0;font-size:32px}h2{margin:0;font-size:19px}
+.dim{color:var(--dim)}
+#ds{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin:24px 0}
+article{background:var(--card);border-radius:16px;padding:20px}
+.so{font-size:52px;font-weight:800;line-height:1.2}
+.moi{color:light-dark(#0f6e48,#5fd3a2);font-weight:600}
+table{width:100%;border-collapse:collapse;margin-top:12px}
+td{padding:6px 0;border-top:1px solid var(--line)}td:last-child{text-align:right;font-weight:600}
+</style></head><body>
+<h1>Lượt tải phần mềm</h1>
+<p class="dim" id="luc" role="status">Đang lấy số liệu…</p>
+<div id="ds"></div>
+<p class="dim">Đây là số lần tải bộ cài, không phải số máy đã cài. Một người tải hai lần tính là hai. Gồm cả các lần tải thử lúc làm web và lượt tải khi phần mềm tự cập nhật bằng cùng bộ cài đó.</p>
+<script src="products.js"></script>
+<script>
+const GH='vanchinhdo95-DC',KEY='luot-tai',el=(t,c,s)=>{const e=document.createElement(t);if(c)e.className=c;if(s!=null)e.textContent=s;return e};
+let cu={};try{cu=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}
+Promise.all(PRODUCTS.map(async p=>{
+  const o=el('article');o.append(el('h2','',p.name));document.getElementById('ds').append(o);
+  try{
+    const r=await fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases?per_page=100`);
+    if(!r.ok)throw r.status;
+    const ban=(await r.json()).map(d=>[d.tag_name,d.assets.filter(a=>/^CaiDat-.*\.exe$/.test(a.name)).reduce((n,a)=>n+a.download_count,0),d.assets.length]).filter(b=>b[2]);
+    const tong=ban.reduce((n,b)=>n+b[1],0),them=p.id in cu?tong-cu[p.id]:0;
+    o.append(el('div','so',tong.toLocaleString('vi-VN')));
+    if(them>0)o.append(el('div','moi',`Thêm ${them} từ lần xem trước`));
+    const t=el('table');for(const [v,n] of ban){const h=t.insertRow();h.insertCell().textContent='Bản '+v.replace(/^v/,'');h.insertCell().textContent=n.toLocaleString('vi-VN')}
+    o.append(t);cu[p.id]=tong;return true;
+  }catch(e){o.append(el('p','dim','Chưa lấy được số liệu. Bạn đợi ít phút rồi mở lại.'));return false}
+})).then(k=>{
+  try{localStorage.setItem(KEY,JSON.stringify(cu))}catch(e){}
+  document.getElementById('luc').textContent=k.some(Boolean)?'Cập nhật lúc '+new Date().toLocaleString('vi-VN'):'Chưa lấy được số liệu.';
+});
+</script></body></html>
