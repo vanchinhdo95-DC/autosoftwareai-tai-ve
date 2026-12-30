@@ -82,5 +82,80 @@ window.GUIDES = {
         "Muốn đổi thì gõ tiếp, ví dụ: Nâng lên thành 10 tầng, mỗi tầng cao 3,6m.",
         "Ghi càng rõ số liệu, hình càng đúng ý."] }
     ]
+  },
+  "project-auto-ai": {
+    toan: { file: "video/huong-dan-project/ca-13-bai.mp4", tieuDe: "Video hướng dẫn toàn bộ Project Auto AI", noiDung: "Đủ 13 bài trong một video, từ tạo tiến độ đến ra lệnh bằng câu chữ. Bấm tên bài để tới đúng đoạn." },
+    ghiChu: "Số ngày trong mẫu chỉ để tham khảo. Tiến độ cần người phụ trách rà soát trước khi dùng.",
+    bai: [
+      { file: "video/huong-dan-project/01-tao-tu-mau.mp4", giay: 36.87, ten: "Tạo tiến độ từ mẫu", noiDung: "Có ngay bảng tiến độ và biểu đồ từ mẫu công trình.", buoc: [
+        "Mở phần mềm, bấm Từ mẫu công trình.",
+        "Chọn loại công trình, gõ tên dự án và ngày bắt đầu, rồi bấm Tạo tiến độ.",
+        "Bấm Quay lại để vào bảng tiến độ: bên trái là công việc, bên phải là biểu đồ theo ngày.",
+        "Mở thẻ Hiển thị, bấm Toàn dự án để xem hết công trình trên một màn hình.",
+        "Sửa lại số ngày theo khối lượng thật."] },
+      { file: "video/huong-dan-project/02-nhap-cong-viec.mp4", giay: 32.83, ten: "Nhập công việc", noiDung: "Gõ công việc trên bảng giống như Excel.", buoc: [
+        "Bấm vào ô tên, gõ tên việc, rồi Enter.",
+        "Sang cột thời gian, gõ số ngày của từng việc.",
+        "Chọn các việc con rồi bấm Thụt cấp. Dòng ở trên thành nhóm, tự tính tổng thời gian.",
+        "Cần thêm dòng ở giữa thì dùng nhóm Chèn, có công việc và cột mốc.",
+        "Gõ nhầm thì bấm mũi tên hoàn tác. Xong việc thì bấm biểu tượng đĩa để lưu."] },
+      { file: "video/huong-dan-project/03-noi-cong-viec.mp4", giay: 35.07, ten: "Nối công việc", noiDung: "Nối tay từng việc, hoặc để phần mềm đề xuất rồi bạn duyệt.", buoc: [
+        "Chọn hai việc rồi bấm Nối công việc. Việc trước xong thì việc sau mới bắt đầu.",
+        "Muốn hai việc gối nhau thì gõ vào cột Công việc trước. Ví dụ 3SS+5 là việc 3 làm được 5 ngày thì bắt đầu việc này.",
+        "Có nhiều việc chưa nối thì bấm Nối thông minh, phần mềm đề xuất kèm lý do từng dòng.",
+        "Xem lại các dòng tô vàng, sửa nếu cần, rồi bấm Nối."] },
+      { file: "video/huong-dan-project/04-lich-ngay-le.mp4", giay: 29.7, ten: "Lịch làm việc và ngày lễ", noiDung: "Đặt ngày nghỉ, giờ làm và ngày lễ để tiến độ tự dời theo.", buoc: [
+        "Mở thẻ Dự án, bấm Lịch làm việc.",
+        "Bấm vào ngày nghỉ trên lịch. Giờ làm trong tuần sửa ở bên phải.",
+        "Bấm Thêm ngày lễ Việt Nam để điền sẵn Tết và các ngày lễ lớn.",
+        "Bấm Đồng ý, cả tiến độ tự dời theo ngày nghỉ.",
+        "So lại lịch nghỉ Tết với thông báo chính thức."] },
+      { file: "video/huong-dan-project/05-cap-nhat-tien-do.mp4", giay: 35.13, ten: "Cập nhật tiến độ", noiDung: "Ghi phần trăm đã làm và so kế hoạch với thực tế.", buoc: [
+        "Trước khi thi công, mở thẻ Dự án, bấm Đặt kế hoạch gốc, rồi Lưu.",
+        "Khi thi công, chọn việc đã làm, rồi bấm phần trăm hoàn thành ở thẻ Công việc.",
+        "Nếu mọi việc chạy đúng kế hoạch, bấm Cập nhật theo ngày để phần mềm tự điền phần trăm.",
+        "Ở thẻ Định dạng, đánh dấu Kế hoạch gốc để so sánh ngay trên biểu đồ."] },
+      { file: "video/huong-dan-project/06-canh-bao-tre.mp4", giay: 28.73, ten: "Cảnh báo việc trễ", noiDung: "Biết việc nào đang trễ và ngày hoàn thành dự kiến.", buoc: [
+        "Mở thẻ Auto AI, bấm Cảnh báo.",
+        "Xem danh sách việc trễ và ngày hoàn thành dự kiến ở bên phải.",
+        "Bấm vào từng việc để nhảy tới đúng dòng đó.",
+        "Bấm Dời việc chưa làm sang hôm nay để kế hoạch sát thực tế. Không ưng thì hoàn tác."] },
+      { file: "video/huong-dan-project/07-rut-ngan.mp4", giay: 28.17, ten: "Rút ngắn tiến độ", noiDung: "Đưa tiến độ về ngày bạn muốn hoàn thành.", buoc: [
+        "Mở thẻ Auto AI, bấm Rút ngắn tiến độ.",
+        "Gõ ngày muốn hoàn thành và mức cắt tối đa cho mỗi việc.",
+        "Bấm Tính và áp dụng. Phần mềm chỉ rút các việc nằm trên đường găng.",
+        "Xem mỗi việc rút từ mấy ngày còn mấy ngày, rồi bổ sung người và máy tương ứng."] },
+      { file: "video/huong-dan-project/08-nhan-luc.mp4", giay: 27.03, ten: "Gán tổ đội, cân bằng nhân lực", noiDung: "Thấy ngày nào tổ đội quá tải và dời bớt việc.", buoc: [
+        "Chọn công việc, mở thẻ Tài nguyên, rồi bấm Gán tài nguyên.",
+        "Chọn tổ đội, nhập mức dùng, rồi bấm Đồng ý.",
+        "Bấm Biểu đồ nhân lực, chọn tổ đội cần xem. Cột màu đỏ là ngày bị quá tải.",
+        "Bấm Cân bằng tất cả để phần mềm dời bớt việc, tổ đội không bị chồng việc."] },
+      { file: "video/huong-dan-project/09-khung-nhin.mp4", giay: 35.07, ten: "Khung nhìn và đường găng", noiDung: "Xem tiến độ theo nhiều kiểu và làm nổi việc quan trọng.", buoc: [
+        "Mở thẻ Hiển thị, chọn Sơ đồ mạng để xem trình tự các việc.",
+        "Chọn Lịch tháng để biết ngày nào làm việc gì.",
+        "Về Gantt, mở thẻ Định dạng, đánh dấu Đường găng. Thanh đỏ là việc mà trễ thì cả dự án trễ.",
+        "Bấm Mẫu chữ để chọn chữ hiện trên thanh: tên việc, số ngày, ngày bắt đầu.",
+        "Bấm Định dạng thanh để đổi màu, đổi hình hoặc ghi chú riêng cho một việc."] },
+      { file: "video/huong-dan-project/10-bao-cao.mp4", giay: 29.03, ten: "Báo cáo tổng quan và báo cáo tuần", noiDung: "Có đường cong S và báo cáo tuần viết sẵn để gửi đi.", buoc: [
+        "Mở thẻ Báo cáo, bấm Tổng quan để xem phần trăm hoàn thành, ngày kết thúc dự kiến và đường cong S.",
+        "Bấm Báo cáo tuần. Phần mềm viết sẵn việc trong tuần, việc đang chậm và kế hoạch tuần tới.",
+        "Sửa lại nếu cần, bấm Sao chép, rồi dán vào Zalo hoặc email."] },
+      { file: "video/huong-dan-project/11-in-pdf.mp4", giay: 25.57, ten: "In tiến độ, xuất PDF", noiDung: "In bảng tiến độ có sẵn phần ký tên.", buoc: [
+        "Mở thẻ Báo cáo, bấm PDF.",
+        "Sửa tiêu đề, chọn khổ giấy, hướng ngang hay dọc. Bên phải là bản xem trước.",
+        "Sửa tên các bên ký ở ô Người ký.",
+        "Bấm Lưu file PDF, hoặc In ra máy in."] },
+      { file: "video/huong-dan-project/12-excel-project.mp4", giay: 38.13, ten: "Nhập và xuất Excel, Microsoft Project", noiDung: "Dùng lại bảng Excel hoặc file .mpp có sẵn, xuất ra để gửi người khác.", buoc: [
+        "Có sẵn bảng Excel thì mở thẻ Dự án, bấm Nhập từ Excel, rồi chọn file.",
+        "Phần mềm tự nhận từng cột. Cột nào sai thì chọn lại, rồi bấm Nhập.",
+        "Có file .mpp của Microsoft Project thì bấm Tệp, rồi Mở file Project.",
+        "Cần gửi cho người khác, mở thẻ Báo cáo, bấm Excel hoặc File .mpp để xuất."] },
+      { file: "video/huong-dan-project/13-o-lenh.mp4", giay: 30.57, ten: "Ra lệnh bằng câu chữ", noiDung: "Gõ một câu tiếng Việt để cập nhật tiến độ. Ô lệnh hiểu theo mẫu có sẵn, không cần mạng.", buoc: [
+        "Mở thẻ Auto AI, bấm Ô lệnh để hiện dòng nhập lệnh.",
+        "Gõ bằng tiếng Việt, ví dụ: việc 2 xong, rồi Enter.",
+        "Thêm việc thì gõ tên việc, số ngày và làm sau việc nào.",
+        "Gõ rút về kèm ngày bạn muốn, phần Rút ngắn tiến độ mở ra và điền sẵn ngày.",
+        "Quên cách viết thì bấm Xem mẫu lệnh."] }
+    ]
   }
 };
