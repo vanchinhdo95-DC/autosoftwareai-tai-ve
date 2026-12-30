@@ -2,7 +2,7 @@ name: Đăng web
 on:
   push:
     branches: [main]
-    paths: ["web/**", ".github/workflows/dang-web.yml", ".github/scripts/**"]
+    paths: ["web/**", ".github/workflows/dang-web.yml", ".github/scripts/**", "functions/**"]
   workflow_dispatch:
 permissions:
   contents: read
@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - name: Kiểm tra nội dung web
         run: node .github/scripts/kiem-tra.js
+      - name: Chia video để tua được
+        run: node .github/scripts/chia-video.js
       - name: Đăng lên Cloudflare Pages
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
