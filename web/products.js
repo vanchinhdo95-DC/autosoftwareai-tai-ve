@@ -27,19 +27,19 @@ window.PRODUCTS = [
     features: [
       ["Shop thép tự động", "Vẽ chi tiết, thống kê và cắt thép tối ưu."],
       ["Biện pháp thi công tự động", "Đào đất, cừ Larsen, giàn giáo, ván khuôn."],
-      ["2D sang 3D", "Quét mặt bằng, dựng ngay mô hình 3D."],
-      ["Tính khối lượng tự động", "Quét bản vẽ ra bảng khối lượng, xuất Excel."],
+      ["2D sang 3D", "Quét mặt bằng, dựng mô hình 3D và ảnh phối cảnh."],
+      ["Tính khối lượng tự động", "Bóc khối lượng, tính đào đắp san lấp, xuất Excel."],
       ["Ra lệnh vẽ bằng tiếng Việt", "Gõ yêu cầu, AI vẽ giúp. Cần tài khoản Claude trả phí."],
       ["Thay AutoCAD hằng ngày", "Mở, sửa, in DWG; chuyển PDF và ảnh thành CAD."]
     ],
     note: "Phần mềm không tính chịu lực. Biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
-    data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. Bản vẽ của bạn không nằm trong đó. Khi bạn ra lệnh qua Claude, nội dung cần cho yêu cầu đó được gửi tới Claude.",
+    data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. Bản vẽ của bạn không nằm trong đó. Khi bạn ra lệnh qua AI như Claude, nội dung cần cho yêu cầu đó được gửi tới AI đó.",
     repo: "robotcad-capnhat",
-    version: "6.6",
+    version: "7.1",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v6.6/CaiDat-RobotCAD-6.6.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v7.1/CaiDat-RobotCAD-7.1.exe",
     size: "158 MB"
   },
   {
