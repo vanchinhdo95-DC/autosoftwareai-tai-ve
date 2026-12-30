@@ -9,6 +9,9 @@ Web: https://autosoftwareai.pages.dev. Đẩy lên `main` là web tự đăng (A
 ## Khi có phần mềm mới
 Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ, mục Sản phẩm và trang riêng tự hiện ra. Rà lại câu giới thiệu và ba ví dụ `FLOW` trong `web/index.html`.
 
+## Hướng dẫn sử dụng
+Nội dung ở `web/huong-dan.js` (khoá là `id` của phần mềm), video và ảnh bìa ở `web/video/huong-dan/`. Có khối cho phần mềm nào thì nút "Hướng dẫn sử dụng" và trang `#huong-dan-<id>` của phần mềm đó tự hiện. Mỗi bài có tiêu đề, nội dung, các bước và video; `giay` phải đúng thời lượng vì mốc nhảy trong video toàn bộ được cộng từ đó. Video toàn bộ phải nén dưới 25 MB.
+
 ## Quy tắc của Chính
 - Không ghi "dùng thử" hay "90 ngày" ở nơi khách thấy. Ghi "Cấp phép theo máy". Không gọi phần mềm là miễn phí.
 - Không nhắc tính năng lấy hoặc ghép con dấu của PDF Auto AI.

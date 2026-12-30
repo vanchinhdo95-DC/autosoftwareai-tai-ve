@@ -14,6 +14,12 @@ for (const p of P || []) {
   for (const [f] of p.images || []) can.push(f);
   if (p.video) can.push(p.video, p.video.replace(/mp4$/, 'jpg'));
 }
+require(path.join(web, 'huong-dan.js'));
+for (const [k, g] of Object.entries(window.GUIDES)) {
+  if (!id.has(k)) loi.push(`huong-dan.js: không có phần mềm ${k}`);
+  for (const b of [g.toan, ...g.bai]) can.push(b.file, b.file.replace(/mp4$/, 'jpg'));
+  g.bai.forEach((b, i) => { if (!b.ten || !b.noiDung || !b.buoc.length || !(b.giay > 0)) loi.push(`${k}: bài ${i + 1} thiếu tiêu đề, nội dung hoặc thời lượng`); });
+}
 for (const f of can) if (!fs.existsSync(path.join(web, f))) loi.push(`thiếu file ${f}`);
 for (const f of fs.readdirSync(web, { recursive: true })) {
   const s = fs.statSync(path.join(web, f));
