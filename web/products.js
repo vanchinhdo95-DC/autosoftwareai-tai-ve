@@ -35,11 +35,11 @@ window.PRODUCTS = [
     note: "Phần mềm không tính chịu lực. Biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
     data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. Bản vẽ của bạn không nằm trong đó. Khi bạn ra lệnh qua AI, nội dung cần cho yêu cầu đó được gửi tới AI bạn chọn.",
     repo: "robotcad-capnhat",
-    version: "7.6",
+    version: "7.8",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v7.6/CaiDat-RobotCAD-7.6.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v7.8/CaiDat-RobotCAD-7.8.exe",
     size: "159 MB"
   },
   {
@@ -56,7 +56,7 @@ window.PRODUCTS = [
     ],
     features: [
       ["Lập tiến độ tự động", "Có mẫu nhà xưởng, nhà phố, kè và đường."],
-      ["Nối công việc thông minh", "Tự đề xuất việc trước, bạn duyệt rồi mới nối."],
+      ["Nối công việc thông minh", "Tự đề xuất việc trước, phát hiện chỗ sai, bạn duyệt rồi mới nối."],
       ["Rút ngắn tiến độ", "Đưa tiến độ về đúng ngày bạn cần."],
       ["Ra lệnh bằng tiếng Việt", "Gõ “việc 4 xong 50%” là cập nhật."],
       ["Mở và lưu file .mpp", "Dùng chung file với Microsoft Project, xuất Excel."],
@@ -64,11 +64,11 @@ window.PRODUCTS = [
     ],
     data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. File tiến độ của bạn không bị gửi đi.",
     repo: "projectautoai-capnhat",
-    version: "1.2",
+    version: "1.3",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/project-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/projectautoai-capnhat/releases/download/v1.2/CaiDat-ProjectAutoAI-1.2.exe",
+    download: "https://github.com/vanchinhdo95-DC/projectautoai-capnhat/releases/download/v1.3/CaiDat-ProjectAutoAI-1.3.exe",
     size: "35 MB"
   },
   {
@@ -84,7 +84,7 @@ window.PRODUCTS = [
     ],
     features: [
       ["Sửa chữ ngay trên PDF", "Giữ nguyên font, tìm và thay cả file."],
-      ["PDF ra Word, Excel", "Chuyển cả chữ lẫn bảng."],
+      ["PDF ra Word, Excel", "Chuyển nhanh cả chữ lẫn bảng."],
       ["Đọc file scan, ảnh chụp", "Nhận chữ trên máy, không cần mạng. Nên dò lại số liệu."],
       ["Ra lệnh bằng tiếng Việt", "Nhờ Claude đọc và sửa. Cần ứng dụng Claude hoặc API key."],
       ["Sắp xếp hồ sơ", "Ghép, tách, xoay, nén, đặt mật khẩu."],
@@ -92,11 +92,11 @@ window.PRODUCTS = [
     ],
     data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. File của bạn không nằm trong đó. Khi bạn ra lệnh qua Claude, nội dung cần cho yêu cầu đó được gửi tới Claude.",
     repo: "pdfautoai-capnhat",
-    version: "2.4.2",
+    version: "2.4.3",
     system: "Windows",
     license: "Cấp phép theo máy",
     video: "video/pdf-auto-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/pdfautoai-capnhat/releases/download/v2.4.2/CaiDat-PDFAutoAI-2.4.2.exe",
+    download: "https://github.com/vanchinhdo95-DC/pdfautoai-capnhat/releases/download/v2.4.3/CaiDat-PDFAutoAI-2.4.3.exe",
     size: "147 MB"
   }
 ];

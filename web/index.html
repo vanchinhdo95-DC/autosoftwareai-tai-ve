@@ -147,10 +147,12 @@ let view;
 // "Điểm mới nổi bật": đọc mô tả các bản phát hành từ bản đang có trên web trở về trước, tối đa 3 bản. Bỏ dòng sửa lỗi, đổi tên, chuyện bản quyền và chữ khách không nên thấy.
 const GH='vanchinhdo95-DC',notes={};
 const newer=(a,b)=>{const x=String(a).split('.').map(Number),y=String(b||0).split('.').map(Number);for(let i=0;i<Math.max(x.length,y.length);i++)if((x[i]||0)!==(y[i]||0))return(x[i]||0)>(y[i]||0);return false};
-const BO=/dùng\s+thử|90\s+ngày|miễn\s+phí|con\s+dấu|bản\s+quyền|đổi\s+tên|^(sửa|khắc\s+phục|vá)\s+(lỗi|các\s+lỗi)|(^|\s)lỗi\s/i;
-const lines=t=>String(t||'').normalize('NFC').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•]|#+|\d+[.)])\s+/,'').replace(/\*\*|`/g,'').trim()).filter(x=>x&&!BO.test(x)).slice(0,2);
+const BO=/dùng\s+thử|90\s+ngày|miễn\s+phí|con\s+dấu|bản\s+quyền|đổi\s+tên|^(sửa|khắc\s+phục|vá)\s+(lỗi|các\s+lỗi)|(?<!phát\s+hiện|báo)(^|\s)lỗi\s/i;
+// Cắt riêng vế nói về ghép, lấy dấu; phần còn lại của dòng vẫn hiện.
+const DAU=/(thêm\s+)?(tính\s+năng\s+)?(ghép|lấy|cắt|chèn|đóng)\s+(con\s+)?dấu(?![\p{L}])[^,;.]*[,;.]?\s*/giu;
+const lines=t=>String(t||'').normalize('NFC').split(/\r?\n/).map(x=>x.replace(/^\s*(?:[-*•]|#+|\d+[.)])\s+/,'').replace(/\*\*|`/g,'').replace(DAU,'').replace(/\bexel\b/gi,'Excel').trim()).map(x=>x&&x[0].toUpperCase()+x.slice(1)).filter(x=>x&&!BO.test(x)).slice(0,2);
 const news=p=>{if(!p.repo||!p.version)return;const v=p.version,k=p.repo+v;
-(notes[k]=notes[k]||fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases?per_page=15`).then(r=>r.ok?r.json():[]).then(L=>L.map(d=>[String(d.tag_name).replace(/^v/,''),lines(d.body)]).filter(([w,a])=>/^\d+(\.\d+)*$/.test(w)&&!newer(w,v)&&a.length).sort((x,y)=>newer(x[0],y[0])?-1:1).slice(0,3)).catch(()=>[])).then(L=>{
+(notes[k]=notes[k]||fetch(`https://api.github.com/repos/${GH}/${p.repo}/releases?per_page=15`).then(r=>r.ok?r.json():[]).then(L=>L.map(d=>[String(d.tag_name).replace(/^v/,''),lines(d.body)]).filter(([w,a])=>/^\d+(\.\d+)*$/.test(w)&&!newer(w,v)&&a.length).sort((x,y)=>newer(x[0],y[0])?-1:1).filter(([,a],i,A)=>!i||a.join()!==A[i-1][1].join()).slice(0,3)).catch(()=>[])).then(L=>{
 const e=document.querySelector(`[data-news="${p.id}"]`);if(!e||p.version!==v)return;e.hidden=!L.length;
 e.innerHTML=L.length?`<h2>Điểm mới nổi bật</h2><div class="vers">${L.map(([w,a])=>`<div><h3>Bản ${esc(w)}</h3><ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`).join('')}</div>`:''})};
 const show=()=>{let h=location.hash.slice(1);if(h==='phan-mem')h='san-pham';
