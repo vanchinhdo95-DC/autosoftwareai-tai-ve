@@ -10,7 +10,7 @@ Web: https://autosoftwareai.pages.dev. Đẩy lên `main` là web tự đăng (A
 Thêm một khối vào `web/products.js` cùng logo, ảnh, video. Trang chủ, mục Sản phẩm và trang riêng tự hiện ra. Rà lại câu giới thiệu và ba ví dụ `FLOW` trong `web/index.html`.
 
 ## Hướng dẫn sử dụng
-Nội dung ở `web/huong-dan.js` (khoá là `id` của phần mềm), video và ảnh bìa ở `web/video/huong-dan/` (RobotCAD AI) và `web/video/huong-dan-project/` (Project Auto AI). Có khối cho phần mềm nào thì nút "Hướng dẫn sử dụng" và trang `#huong-dan-<id>` của phần mềm đó tự hiện. Mỗi bài có tiêu đề, nội dung, các bước và video; `giay` phải đúng thời lượng vì mốc nhảy trong video toàn bộ được cộng từ đó. Video toàn bộ phải nén dưới 25 MB.
+Nội dung ở `web/huong-dan.js` (khoá là `id` của phần mềm), video và ảnh bìa ở `web/video/huong-dan/` (RobotCAD AI) và `web/video/huong-dan-project/` (Project Auto AI). Có khối cho phần mềm nào thì nút "Hướng dẫn sử dụng" và trang `#huong-dan-<id>` của phần mềm đó tự hiện. Mỗi bài có tiêu đề, nội dung, các bước và video; `giay` phải đúng thời lượng vì mốc nhảy trong video toàn bộ được cộng từ đó. Video toàn bộ phải nén dưới 25 MB. File cho khách tải (ví dụ bảng phím tắt Excel) để ở `web/tai-ve/`, khai trong `taiVe`; đọc hết nội dung file trước khi đưa lên.
 
 Cloudflare Pages không trả từng đoạn file, nên lúc đăng `chia-video.js` chia mọi `.mp4` thành mảnh 1 MB và `functions/video/[[path]].js` trả đúng đoạn trình duyệt xin. Thiếu phần này thì video không tua được.
 

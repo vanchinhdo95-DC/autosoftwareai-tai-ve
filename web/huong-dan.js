@@ -1,8 +1,10 @@
 // Trang "Hướng dẫn sử dụng" của từng phần mềm: khoá là id trong products.js, địa chỉ là #huong-dan-<id>.
 //   toan   video ghép cả bộ; tieuDe là tiêu đề, noiDung là câu giới thiệu
+//   taiVe  file cho khách tải về: file, ten, noiDung, nut (chữ trên nút)
 //   bai    file (.mp4, ảnh bìa .jpg cùng tên), giay là thời lượng, ten là tiêu đề, noiDung là một câu, buoc là các bước làm theo
 window.GUIDES = {
   "robotcad-ai": {
+    taiVe: [{ file: "tai-ve/Lenh-RobotCAD-AI-7.7.xlsx", ten: "Bảng phím tắt và lệnh RobotCAD AI", noiDung: "File Excel gồm lệnh hay dùng, phím và chuột, cùng danh sách 663 lệnh kèm giải thích. In ra để cạnh máy cho tiện.", nut: "Tải bảng lệnh (Excel)" }],
     toan: { file: "video/huong-dan/ca-13-bai.mp4", tieuDe: "Video hướng dẫn toàn bộ RobotCAD AI", noiDung: "Đủ 13 bài trong một video, từ mở bản vẽ đến ra lệnh cho AI. Bấm tên bài để tới đúng đoạn." },
     ghiChu: "Phần mềm vẽ theo số liệu bạn nhập, không tính chịu lực. Bản vẽ, khối lượng và biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
     bai: [

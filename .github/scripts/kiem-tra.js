@@ -17,6 +17,7 @@ for (const p of P || []) {
 require(path.join(web, 'huong-dan.js'));
 for (const [k, g] of Object.entries(window.GUIDES)) {
   if (!id.has(k)) loi.push(`huong-dan.js: không có phần mềm ${k}`);
+  for (const t of g.taiVe || []) can.push(t.file);
   for (const b of [g.toan, ...g.bai]) can.push(b.file, b.file.replace(/mp4$/, 'jpg'));
   g.bai.forEach((b, i) => { if (!b.ten || !b.noiDung || !b.buoc.length || !(b.giay > 0)) loi.push(`${k}: bài ${i + 1} thiếu tiêu đề, nội dung hoặc thời lượng`); });
 }
