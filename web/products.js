@@ -14,7 +14,7 @@ window.PRODUCTS = [
     name: "RobotCAD AI",
     color: "navy",
     logo: "anh/logo-robotcad-ai.png",
-    short: "Phần mềm CAD cho kỹ sư xây dựng, gõ lệnh như AutoCAD và không cần cài AutoCAD.",
+    short: "Phần mềm CAD cho kỹ sư xây dựng: gõ lệnh như AutoCAD, mở và in DWG, có thư viện hơn 500 block, không cần cài AutoCAD.",
     images: [
       ["anh/robotcad-2d-ra-3d.webp", "Dựng mô hình 3D từ mặt bằng 2D"],
       ["anh/robotcad-shop-thep.webp", "Shop thép dầm, bóc riêng từng thanh"],
@@ -25,21 +25,21 @@ window.PRODUCTS = [
       ["anh/robotcad-thong-ke-thep.webp", "Bảng thống kê thép"]
     ],
     features: [
+      ["Bản vẽ nhà xưởng tự động", "Nhập nhịp, bước cột, chiều cao là ra bộ bản vẽ kết cấu."],
       ["Shop thép tự động", "Vẽ chi tiết, thống kê và cắt thép tối ưu."],
       ["Biện pháp thi công tự động", "Đào đất, cừ Larsen, giàn giáo, ván khuôn."],
       ["2D sang 3D", "Quét mặt bằng, dựng mô hình 3D và ảnh phối cảnh."],
       ["Tính khối lượng tự động", "Bóc khối lượng, tính đào đắp san lấp, xuất Excel."],
-      ["Ra lệnh vẽ bằng tiếng Việt", "Gõ yêu cầu, AI vẽ giúp. Dùng ChatGPT, Claude hoặc AI khác bạn có."],
-      ["Thay AutoCAD hằng ngày", "Mở, sửa, in DWG; chuyển PDF và ảnh thành CAD."]
+      ["Ra lệnh vẽ bằng tiếng Việt", "Gõ yêu cầu, AI vẽ giúp. Dùng ChatGPT, Claude hoặc AI khác bạn có."]
     ],
-    note: "Phần mềm không tính chịu lực. Biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
+    note: "Phần mềm không tính chịu lực. Bản vẽ kết cấu và biện pháp thi công cần kỹ sư kiểm tra trước khi dùng.",
     data: "Khi bạn bấm Tiếp tục ở lần mở đầu, phần mềm gửi cho tác giả thông tin để cấp phép: mã máy, phiên bản, ngày cài, cùng tên, đơn vị, điện thoại nếu bạn điền. Bản vẽ của bạn không nằm trong đó. Khi bạn ra lệnh qua AI, nội dung cần cho yêu cầu đó được gửi tới AI bạn chọn.",
     repo: "robotcad-capnhat",
-    version: "7.8",
+    version: "8.2",
     system: "Windows 10, 11 (64 bit)",
     license: "Cấp phép theo máy",
     video: "video/robotcad-ai.mp4",
-    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v7.8/CaiDat-RobotCAD-7.8.exe",
+    download: "https://github.com/vanchinhdo95-DC/robotcad-capnhat/releases/download/v8.2/CaiDat-RobotCAD-8.2.exe",
     size: "159 MB"
   },
   {
